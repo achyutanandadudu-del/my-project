@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Beautiful Family ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: #fff;
+    text-align: center;
+}
+
+/* Header */
+header {
+    padding: 40px 20px;
+    font-size: 2.5em;
+    font-weight: bold;
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.name {
+    margin-top: 10px;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+/* Message */
+.message {
+    margin: 40px 20px;
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: #fff;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0) scale(1);}
+    100% {transform: translateY(-100vh) scale(1.5); opacity: 0;}
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<header>❤️ My Beautiful Family ❤️</header>
+
+<div class="gallery">
+    <div class="card">
+        <img src="https://via.placeholder.com/300" alt="Family Member">
+        <div class="name">Mom 💖</div>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/300" alt="Family Member">
+        <div class="name">Dad 💙</div>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/300" alt="Family Member">
+        <div class="name">Brother 😎</div>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/300" alt="Family Member">
+        <div class="name">Sister 🌸</div>
+    </div>
+</div>
+
+<div class="message">
+    My family is my biggest strength and my greatest happiness ❤️<br>
+    Every moment with you all is a beautiful memory that I will cherish forever.
+</div>
+
+<script>
+// Floating hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
